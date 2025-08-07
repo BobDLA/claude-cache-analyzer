@@ -1,0 +1,170 @@
+# Claude Cache Analyzer User Manual
+
+## Overview
+
+Claude Cache Analyzer is a specialized tool for analyzing cache content in Claude Code JSONL files. It helps you understand cache usage in conversations, including statistics on cache creation and read token counts.
+
+## Features
+
+- 📊 **Cache Usage Statistics** - Analyze cache creation and read token counts
+- 🔍 **Detailed Content Analysis** - Extract and preview message content
+- 📄 **Multiple Output Formats** - Support console output and Excel file export
+- 🛡️ **Error Handling** - Automatically skip invalid JSONL lines
+
+## Installation
+
+Before use, make sure to install the required dependencies:
+
+```bash
+npm install xlsx
+```
+
+Or using bun:
+
+```bash
+bun install xlsx
+```
+
+## Usage
+
+### Basic Syntax
+
+```bash
+node claude-cache-analyzer.js <jsonl-file-path> [--excel]
+```
+
+### Parameters
+
+- `<jsonl-file-path>` - Required, path to the JSONL file
+- `--excel` - Optional, generate Excel file instead of console output
+
+## Examples
+
+### 1. Console Output (Default)
+
+```bash
+node claude-cache-analyzer.js ~/.claude/projects/my-project/session/conversation.jsonl
+```
+
+Output example:
+```
+📄 Analyzing file: /Users/username/.claude/projects/my-project/session/conversation.jsonl
+
+📊 Cache Statistics:
+   Total cache creation tokens: 15,234
+   Total cache read tokens: 8,567
+   Messages with cache: 12
+   Total messages: 45
+
+🔍 Cache Content Details:
+
+--- Cache Entry 1 ---
+   Line: 3
+   Time: 2025-01-15T10:30:45.123Z
+   Data Type: Cache Create & Read
+   Model: claude-sonnet-4-20250514
+   Cache Creation: 2,048 tokens
+   Cache Read: 1,024 tokens
+   Content Type: text
+   Content Preview: This is a conversation about implementing a new feature...
+```
+
+### 2. Excel File Export
+
+```bash
+node claude-cache-analyzer.js ~/.claude/projects/my-project/session/conversation.jsonl --excel
+```
+
+Output example:
+```
+📄 Analyzing file: /Users/username/.claude/projects/my-project/session/conversation.jsonl
+
+📊 Cache Statistics:
+   Total cache creation tokens: 15,234
+   Total cache read tokens: 8,567
+   Messages with cache: 12
+   Total messages: 45
+
+✅ Excel file generated: /Users/username/.claude/projects/my-project/session/conversation_cache_analysis.xlsx
+```
+
+## Data Type Classification
+
+Claude Cache Analyzer automatically classifies each message into one of the following types:
+
+- **Cache Create & Read** - Contains both cache creation and reading
+- **Cache Create** - Contains only cache creation
+- **Cache Read** - Contains only cache reading
+- **Normal** - Regular message with no cache operations
+
+## Excel File Structure
+
+The generated Excel file contains the following columns:
+
+| Column | Description |
+|--------|-------------|
+| Line Number | Line number in the JSONL file |
+| Timestamp | Message timestamp |
+| Data Type | Cache type classification |
+| Model | Claude model used |
+| Cache Creation Tokens | Number of cache creation tokens |
+| Cache Read Tokens | Number of cache read tokens |
+| Input Tokens | Total input tokens |
+| Output Tokens | Total output tokens |
+| Content Type | Message content type |
+| Content Preview | Message content preview (200 characters) |
+| Full Content | Full message content (1000 character limit) |
+
+## Supported Content Types
+
+The tool can process various message content formats:
+
+- **text** - Plain text messages
+- **tool_use** - Tool usage messages
+- **thinking** - Thinking process messages
+- **mixed** - Composite messages containing multiple types
+
+## Error Handling
+
+- Automatically skip unparseable JSONL lines
+- Display warning messages but continue processing other lines
+- Show error and exit when file doesn't exist
+
+## Important Notes
+
+1. **File Permissions** - Ensure read permissions for JSONL files
+2. **File Size** - Large files may require longer processing time
+3. **Excel Limitations** - Cell content limited to 1000 characters to avoid Excel compatibility issues
+4. **Encoding** - Files must use UTF-8 encoding
+
+## Troubleshooting
+
+### Issue: File not found error
+**Solution**: Check if the file path is correct and the file exists
+
+### Issue: JSON parsing error
+**Solution**: Check JSONL file format, ensure each line is valid JSON
+
+### Issue: Excel file generation failed
+**Solution**: Ensure write permissions and check disk space
+
+## Output File Naming Rules
+
+Excel file naming format: `{original-filename}_cache_analysis.xlsx`
+
+Examples:
+- Input: `conversation.jsonl`
+- Output: `conversation_cache_analysis.xlsx`
+
+## Best Practices
+
+1. **Batch Analysis** - Use scripts to process multiple files in a loop
+2. **Regular Cleanup** - Periodically delete unnecessary analysis files
+3. **Data Backup** - Backup important JSONL files before analysis
+4. **Result Validation** - Cross-validate statistical results for reasonableness
+
+## Version Information
+
+- **Version**: 1.0.0
+- **Dependencies**: Node.js, XLSX library
+- **Compatibility**: Works with all JSONL files generated by Claude Code
