@@ -7,7 +7,7 @@
 
 import fs from 'fs';
 import path from 'path';
-// import XLSX from 'xlsx';
+import XLSX from 'xlsx';
 
 /**
  * Determine data type
