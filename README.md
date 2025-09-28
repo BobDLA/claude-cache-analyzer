@@ -33,6 +33,11 @@ bun install xlsx
 node claude-cache-analyzer.js <jsonl-file-path> [--excel]
 ```
 
+**English Output**
+```bash
+node claude-cache-analyzer.en.js <jsonl-file-path> [--excel]
+```
+
 ### Parameters
 
 - `<jsonl-file-path>` - Required, path to the JSONL file
